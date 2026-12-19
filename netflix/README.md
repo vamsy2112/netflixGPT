@@ -23,6 +23,8 @@
   - Landing page
   - routing configured
   - signIn & SignUp forms
+    - useRef hook
+    - form validations using regex
 - Routes configured for login & browse components
 
 # Setting up router:

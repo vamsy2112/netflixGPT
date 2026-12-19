@@ -1,12 +1,26 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Header from "./Header";
+import { loginFormValidator } from "../utils/validate";
 
 const Login = () => {
   const [signInstatus, setSignInStatus] = useState(true);
+  const [formErrorMessage, setFormErrorMessage] = useState("");
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
+  // const fullNameRef = useRef(null);
 
   const signInHandler = (e) => {
     e.preventDefault();
-    return setSignInStatus(!signInstatus);
+    setSignInStatus(!signInstatus);
+  };
+
+  const loginFormSubmitHandler = (e) => {
+    e.preventDefault();
+    const email = emailRef.current.value;
+    const password = passwordRef.current.value;
+
+    const formErrorMessage = loginFormValidator(email, password);
+    setFormErrorMessage(formErrorMessage);
   };
   return (
     <div>
@@ -23,23 +37,33 @@ const Login = () => {
           {signInstatus ? "Sign In" : "Sign Up"}
         </h1>
         {!signInstatus && (
-          <input
-            type="text"
-            placeholder="Full Name"
-            className="p-4 my-2 w-full bg-gray-700 rounded-md"
-          />
+          <>
+            <input
+              type="text"
+              placeholder="Full Name"
+              className="p-4 my-2 w-full bg-gray-700 rounded-md"
+            />
+          </>
         )}
         <input
           type="email"
           placeholder="Email address"
+          ref={emailRef}
           className="p-4 my-2 w-full bg-gray-700 rounded-md"
         />
+        <p className="py-2 text-red-700 text-xl">{formErrorMessage[0]}</p>
         <input
           type="password"
           placeholder="Password"
+          ref={passwordRef}
           className="p-4 my-2 w-full bg-gray-700 rounded-md"
         />
-        <button className="p-4 my-4 w-full bg-red-700 rounded-md">
+        <p className="py-2 text-red-700 text-xl">{formErrorMessage[1]}</p>
+        <button
+          className="p-4 my-4 w-full bg-red-700 rounded-md"
+          type="submit"
+          onClick={loginFormSubmitHandler}
+        >
           {signInstatus ? "Sign In" : "Sign Up"}
         </button>
 
