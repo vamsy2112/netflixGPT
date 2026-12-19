@@ -24,8 +24,8 @@ const Login = () => {
         </h1>
         {!signInstatus && (
           <input
-            type="password"
-            placeholder="Password"
+            type="text"
+            placeholder="Full Name"
             className="p-4 my-2 w-full bg-gray-700 rounded-md"
           />
         )}
@@ -43,7 +43,7 @@ const Login = () => {
           {signInstatus ? "Sign In" : "Sign Up"}
         </button>
 
-        <button onClick={signInHandler} className="py-6 opacity-100">
+        <button onClick={signInHandler} className="py-4 opacity-100">
           {signInstatus
             ? "New to Netflix? Sign Up "
             : "Already a member? Sign In "}
