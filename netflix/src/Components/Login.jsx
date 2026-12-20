@@ -1,12 +1,19 @@
 import { useState, useRef } from "react";
 import Header from "./Header";
 import { loginFormValidator } from "../utils/validate";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
+import { useNavigate } from "react-router-dom";
+import { auth } from "../utils/firebase";
 
 const Login = () => {
   const [signInstatus, setSignInStatus] = useState(true);
   const [formErrorMessage, setFormErrorMessage] = useState("");
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
+  const navigate = useNavigate();
   // const fullNameRef = useRef(null);
 
   const signInHandler = (e) => {
@@ -21,6 +28,44 @@ const Login = () => {
 
     const formErrorMessage = loginFormValidator(email, password);
     setFormErrorMessage(formErrorMessage);
+
+    //sign in or sign up the user
+    if (!signInstatus) {
+      if (formErrorMessage.length !== 0) return;
+      else {
+        createUserWithEmailAndPassword(
+          auth,
+          emailRef.current.value,
+          passwordRef.current.value,
+        )
+          .then((userCredential) => {
+            // Signed up
+            const user = userCredential.user;
+            navigate("/browse");
+            console.log(user);
+          })
+          .catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            navigate("/");
+            console.log(errorCode + "-" + errorMessage);
+          });
+      }
+    } else {
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          // Signed in
+          const user = userCredential.user;
+          navigate("/browse");
+          console.log(user);
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          navigate("/");
+          console.log(errorCode + "-" + errorMessage);
+        });
+    }
   };
   return (
     <div>
