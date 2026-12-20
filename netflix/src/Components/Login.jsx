@@ -51,14 +51,14 @@ const Login = () => {
           ref={emailRef}
           className="p-4 my-2 w-full bg-gray-700 rounded-md"
         />
-        <p className="py-2 text-red-700 text-xl">{formErrorMessage[0]}</p>
+        <p className="py-2 text-red-700 font-bold">{formErrorMessage[0]}</p>
         <input
           type="password"
           placeholder="Password"
           ref={passwordRef}
           className="p-4 my-2 w-full bg-gray-700 rounded-md"
         />
-        <p className="py-2 text-red-700 text-xl">{formErrorMessage[1]}</p>
+        <p className="py-2 text-red-700 font-bold">{formErrorMessage[1]}</p>
         <button
           className="p-4 my-4 w-full bg-red-700 rounded-md"
           type="submit"
